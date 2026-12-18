@@ -1,296 +1,790 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SummarAI | Intelligent Text Summarizer</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--bg:#081426;
+--card:#101f36;
+--card2:#142844;
+--text:#edf5ff;
+--muted:#91a8c4;
+--blue:#398bff;
+--cyan:#38d5e9;
+--border:rgba(120,175,255,.15);
 }
 
-:root {
-    --bg: #0b0820;
-    --card: rgba(30, 23, 60, 0.82);
-    --text: #f7f4ff;
-    --muted: #aaa2c7;
-    --primary: #a78bfa;
-    --border: rgba(167,139,250,0.2);
+body{
+font-family:Inter,Arial,sans-serif;
+background:radial-gradient(ellipse at 15% 0%,#123b70,transparent 38%),
+radial-gradient(ellipse at 90% 80%,#102c50,transparent 40%),var(--bg);
+color:var(--text);
+min-height:100vh;
+transition:.3s;
 }
 
-body {
-    font-family: Inter, Arial, sans-serif;
-    background:
-      radial-gradient(ellipse at 10% 10%, #39206e 0%, transparent 40%),
-      radial-gradient(ellipse at 90% 80%, #152d64 0%, transparent 40%),
-      #0b0820;
-    color: var(--text);
-    min-height: 100vh;
-    transition: .4s;
+body.light{
+--bg:#edf4ff;
+--card:#fff;
+--card2:#f3f7ff;
+--text:#142b49;
+--muted:#687d98;
+--border:#dce8f7;
+background:linear-gradient(135deg,#eaf3ff,#f5f9ff);
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 7%;
-    background: rgba(15, 10, 37, .75);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--border);
+header{
+height:75px;
+padding:0 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--border);
+background:rgba(7,19,37,.82);
+backdrop-filter:blur(15px);
+position:sticky;
+top:0;
+z-index:10;
 }
 
-.logo {
-    font-size: 28px;
-    font-weight: 900;
-    letter-spacing: -1px;
-    color: #c4b5fd;
+body.light header{background:rgba(255,255,255,.9)}
+
+.logo{
+font-size:25px;
+font-weight:850;
+letter-spacing:-1px;
+color:var(--cyan);
 }
 
-.logo span {
-    color: white;
+.logo span{color:var(--text)}
+
+nav{display:flex;gap:12px;align-items:center}
+
+.nav-btn{
+background:var(--card2);
+color:var(--text);
+border:1px solid var(--border);
+padding:10px 14px;
+border-radius:9px;
+cursor:pointer;
 }
 
-.hero {
-    text-align: center;
-    padding: 75px 15px 45px;
+.hero{
+text-align:center;
+padding:55px 15px 35px;
 }
 
-.hero h1 {
-    font-size: clamp(32px, 5vw, 52px);
-    font-weight: 850;
-    margin-bottom: 18px;
-    letter-spacing: -1.5px;
+.tag{
+display:inline-block;
+background:rgba(56,213,233,.1);
+color:var(--cyan);
+border:1px solid var(--border);
+padding:8px 15px;
+border-radius:30px;
+font-size:12px;
+margin-bottom:20px;
 }
 
-.hero h1 span {
-    background: linear-gradient(90deg,#a78bfa,#60a5fa);
-    -webkit-background-clip: text;
-    color: transparent;
+.hero h1{
+font-size:clamp(30px,5vw,48px);
+font-weight:850;
+letter-spacing:-1.5px;
+margin-bottom:15px;
 }
 
-.hero p {
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.8;
+.hero h1 span{
+background:linear-gradient(90deg,#398bff,#38d5e9);
+-webkit-background-clip:text;
+color:transparent;
 }
 
-.container {
-    max-width: 1200px;
-    margin: auto;
-    padding: 20px;
+.hero p{color:var(--muted);line-height:1.8}
+
+.container{max-width:1250px;margin:auto;padding:20px 22px 60px}
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:16px;
+margin-bottom:23px;
 }
 
-.workspace {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
+.stat-card{
+background:var(--card);
+border:1px solid var(--border);
+padding:19px;
+border-radius:15px;
 }
 
-.panel {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 27px;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 15px 45px rgba(0,0,0,.25);
-    transition: .3s;
+.stat-card small{color:var(--muted)}
+.stat-card h2{font-size:26px;margin-top:9px;color:var(--cyan)}
+
+.workspace{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
 }
 
-.panel:hover {
-    border-color: rgba(167,139,250,.55);
-    transform: translateY(-3px);
+.panel{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:17px;
+padding:23px;
+box-shadow:0 12px 35px rgba(0,0,0,.13);
+min-width:0;
 }
 
-.panel h2 {
-    font-size: 21px;
-    margin-bottom: 10px;
+.panel h2{font-size:19px;margin-bottom:8px}
+.subtitle{font-size:13px;color:var(--muted);margin-bottom:17px}
+
+textarea{
+width:100%;
+height:300px;
+resize:vertical;
+padding:17px;
+background:var(--bg);
+color:var(--text);
+border:1px solid var(--border);
+border-radius:12px;
+outline:none;
+font:14px/1.8 Arial;
 }
 
-.subtitle {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 20px;
+textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #398bff20}
+
+.controls{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:15px;
 }
 
-textarea {
-    width: 100%;
-    height: 310px;
-    resize: vertical;
-    padding: 18px;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    background: rgba(10,7,29,.65);
-    color: white;
-    font: 15px/1.8 Arial;
-    outline: none;
-    transition: .3s;
+select{
+padding:11px;
+background:var(--card2);
+color:var(--text);
+border:1px solid var(--border);
+border-radius:9px;
+max-width:100%;
 }
 
-textarea:focus {
-    border-color: #a78bfa;
-    box-shadow: 0 0 20px rgba(167,139,250,.18);
+button{cursor:pointer;font:inherit}
+
+.primary{
+background:linear-gradient(110deg,#2677ef,#25b8e6);
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:9px;
+font-weight:700;
+transition:.25s;
 }
 
-select {
-    padding: 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: #21183e;
-    color: white;
+.primary:hover{transform:translateY(-2px);box-shadow:0 5px 20px #268bff55}
+
+.secondary{
+background:var(--card2);
+color:var(--text);
+border:1px solid var(--border);
+padding:11px 15px;
+border-radius:9px;
 }
 
-.controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 17px;
+.secondary:hover{border-color:var(--blue)}
+
+.output{
+min-height:300px;
+line-height:1.9;
+overflow-wrap:anywhere;
+font-size:15px;
 }
 
-button {
-    cursor: pointer;
-    transition: .3s;
+.output h3{color:var(--cyan);margin-bottom:13px}
+.output li{margin:0 0 12px 20px}
+
+.placeholder{
+text-align:center;
+padding:90px 10px;
+color:var(--muted);
 }
 
-.primary {
-    background: linear-gradient(120deg,#8b5cf6,#6366f1);
-    color: white;
-    border: none;
-    padding: 13px 21px;
-    border-radius: 11px;
-    font-weight: 700;
-    box-shadow: 0 5px 20px rgba(139,92,246,.25);
+.placeholder div{font-size:35px;margin-bottom:15px}
+
+.metrics{
+display:flex;
+justify-content:space-between;
+gap:8px;
+flex-wrap:wrap;
+font-size:12px;
+color:var(--muted);
+margin-top:15px;
 }
 
-.primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 28px rgba(139,92,246,.5);
+.progress{
+height:6px;
+background:var(--card2);
+border-radius:10px;
+margin-top:13px;
+overflow:hidden;
 }
 
-.secondary, .theme {
-    background: rgba(167,139,250,.1);
-    color: #ddd6fe;
-    border: 1px solid var(--border);
-    padding: 12px 17px;
-    border-radius: 11px;
+.progress div{
+height:100%;
+width:0;
+background:linear-gradient(90deg,#398bff,#38d5e9);
+transition:.4s;
 }
 
-.secondary:hover, .theme:hover {
-    background: rgba(167,139,250,.25);
+.section{
+margin-top:23px;
 }
 
-.output {
-    min-height: 310px;
-    line-height: 1.9;
-    color: #e9e3ff;
-    overflow-wrap: anywhere;
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:14px;
 }
 
-.output h3 {
-    color: #c4b5fd;
-    margin-bottom: 15px;
+.section-title h2{font-size:18px}
+
+.insights{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
 }
 
-.output li {
-    margin-bottom: 12px;
+.insight{
+background:var(--card);
+border:1px solid var(--border);
+padding:19px;
+border-radius:13px;
 }
 
-.placeholder {
-    color: var(--muted);
-    text-align: center;
-    padding: 90px 10px;
+.insight h3{font-size:14px;margin-bottom:10px;color:var(--cyan)}
+.insight p{font-size:13px;color:var(--muted);line-height:1.7}
+
+.history-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding:14px;
+background:var(--card2);
+border:1px solid var(--border);
+border-radius:10px;
+margin-bottom:10px;
 }
 
-.stats {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 17px;
-    color: var(--muted);
-    font-size: 12px;
+.history-item p{font-size:13px;overflow-wrap:anywhere}
+.history-item small{color:var(--muted)}
+
+footer{
+text-align:center;
+padding:25px;
+color:var(--muted);
+border-top:1px solid var(--border);
+font-size:13px;
 }
 
-.output-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
+#message{color:var(--cyan);font-size:13px;margin-top:12px}
+
+@media(max-width:800px){
+.workspace{grid-template-columns:1fr}
+.stats-grid{grid-template-columns:repeat(2,1fr)}
+.insights{grid-template-columns:1fr}
 }
 
-.features {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-    margin-top: 35px;
+@media(max-width:480px){
+header{padding:0 15px}
+.hero{padding-top:40px}
+.container{padding:12px}
+.panel{padding:16px}
+.nav-btn{padding:8px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Summar<span>AI.</span></div>
+<nav>
+<button class="nav-btn" onclick="toggleTheme()">☀ / ☾ Theme</button>
+</nav>
+</header>
+
+<section class="hero">
+<div class="tag">✦ INTELLIGENT TEXT PROCESSING</div>
+<h1>Understand More. <span>Read Less.</span></h1>
+<p>Your intelligent workspace for transforming lengthy content into clear insights.</p>
+</section>
+
+<main class="container">
+
+<!-- DASHBOARD STATISTICS -->
+<div class="stats-grid">
+<div class="stat-card">
+<small>📝 Input Words</small>
+<h2 id="totalWords">0</h2>
+</div>
+<div class="stat-card">
+<small>🔤 Characters</small>
+<h2 id="totalChars">0</h2>
+</div>
+<div class="stat-card">
+<small>⏱ Reading Time</small>
+<h2 id="readingTime">0 min</h2>
+</div>
+<div class="stat-card">
+<small>📚 Sentences</small>
+<h2 id="sentenceCount">0</h2>
+</div>
+</div>
+
+<div class="workspace">
+
+<!-- INPUT -->
+<section class="panel">
+<h2>📝 Input Workspace</h2>
+<p class="subtitle">Paste your article, notes or document below.</p>
+
+<textarea id="inputText" placeholder="Start typing or paste your text here..."></textarea>
+
+<div class="metrics">
+<span id="wordCount">0 words</span>
+<span id="charCount">0 characters</span>
+<span id="paragraphCount">0 paragraphs</span>
+</div>
+
+<div class="controls">
+<select id="length">
+<option value="short">Short Summary</option>
+<option value="medium" selected>Medium Summary</option>
+<option value="long">Detailed Summary</option>
+</select>
+
+<select id="style">
+<option value="paragraph">Paragraph</option>
+<option value="points">Bullet Points</option>
+<option value="simple">Simple Format</option>
+</select>
+</div>
+
+<div class="controls">
+<button class="primary" id="generateBtn" onclick="summarize()">✦ Generate Summary</button>
+<button class="secondary" onclick="loadSample()">Sample Text</button>
+<button class="secondary" onclick="clearAll()">Clear</button>
+</div>
+
+<div class="controls">
+<label class="secondary" for="fileInput">📁 Upload TXT</label>
+<input type="file" id="fileInput" accept=".txt,text/plain" hidden>
+</div>
+
+</section>
+
+<!-- OUTPUT -->
+<section class="panel">
+<h2>✨ Summary Results</h2>
+<p class="subtitle">Your summarized content will appear here.</p>
+
+<div id="output" class="output">
+<div class="placeholder">
+<div>✧</div>
+<h3>Ready to simplify?</h3>
+<p>Your summary will appear here.</p>
+</div>
+</div>
+
+<div class="metrics">
+<span id="summaryWords">0 summary words</span>
+<span id="reduction">0% reduction</span>
+</div>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
+<div class="controls">
+<button class="primary" onclick="copySummary()">📋 Copy</button>
+<button class="secondary" onclick="downloadSummary()">⬇ Download</button>
+<button class="secondary" onclick="extractPoints()">🎯 Key Points</button>
+</div>
+
+<div id="message"></div>
+</section>
+
+</div>
+
+<!-- INSIGHTS -->
+<section class="section">
+<div class="section-title">
+<h2>📊 Content Insights</h2>
+</div>
+
+<div class="insights">
+<div class="insight">
+<h3>📖 Reading Analysis</h3>
+<p id="readingInsight">Enter text to calculate reading time and content length.</p>
+</div>
+
+<div class="insight">
+<h3>💡 Content Overview</h3>
+<p id="contentInsight">Your sentence and paragraph analysis will appear here.</p>
+</div>
+
+<div class="insight">
+<h3>⚡ Summary Efficiency</h3>
+<p id="efficiencyInsight">Generate a summary to view compression statistics.</p>
+</div>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section class="section">
+<div class="section-title">
+<h2>🕘 Recent Summaries</h2>
+<button class="secondary" onclick="clearHistory()">Clear History</button>
+</div>
+<div class="panel" id="history">
+<p class="subtitle">Your recent summaries will appear here during this session.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+© 2026 SummarAI · Intelligent Text Summarization Platform
+</footer>
+
+<script>
+
+const input=document.getElementById("inputText");
+const output=document.getElementById("output");
+
+let currentSummary="";
+let history=[];
+
+function words(text){
+return text.trim()?text.trim().split(/\s+/).length:0;
 }
 
-.feature {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 25px;
-    transition: .3s;
+function sentences(text){
+return text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map(s=>s.trim()).filter(Boolean)||[];
 }
 
-.feature:hover {
-    transform: translateY(-6px);
-    border-color: #a78bfa;
-    box-shadow: 0 10px 30px rgba(139,92,246,.15);
+function updateStats(){
+
+const text=input.value;
+const count=words(text);
+const sentenceList=sentences(text);
+const paragraphs=text.trim()?text.trim().split(/\n\s*\n/).filter(Boolean):[];
+
+document.getElementById("totalWords").textContent=count;
+document.getElementById("totalChars").textContent=text.length;
+document.getElementById("readingTime").textContent=
+count?Math.max(1,Math.ceil(count/200))+" min":"0 min";
+document.getElementById("sentenceCount").textContent=sentenceList.length;
+
+document.getElementById("wordCount").textContent=count+" words";
+document.getElementById("charCount").textContent=text.length+" characters";
+document.getElementById("paragraphCount").textContent=paragraphs.length+" paragraphs";
+
+document.getElementById("readingInsight").textContent=
+count?`Approximately ${Math.max(1,Math.ceil(count/200))} minute(s) of reading at 200 words per minute.`:
+"Enter text to calculate reading time.";
+
+document.getElementById("contentInsight").textContent=
+`Your content contains ${sentenceList.length} sentences and ${paragraphs.length} paragraphs.`;
+
 }
 
-.feature h3 {
-    margin-bottom: 12px;
-    color: #c4b5fd;
+input.addEventListener("input",updateStats);
+
+// TEXT SCORING
+function getScores(list){
+
+const stop=new Set(["the","is","a","an","and","or","to","of","in","on","for","with","as","at","by","it","this","that","was","are","be","from","has","have","had","were","will","can","could","would","their","they","we","you","he","she","which","who","what"]);
+
+let freq={};
+
+list.forEach(s=>{
+(s.toLowerCase().match(/\b[a-z0-9]+\b/g)||[]).forEach(w=>{
+if(!stop.has(w)&&w.length>2){
+freq[w]=(freq[w]||0)+1;
+}
+});
+});
+
+return list.map((s,i)=>{
+let score=0;
+const terms=s.toLowerCase().match(/\b[a-z0-9]+\b/g)||[];
+
+terms.forEach(w=>score+=freq[w]||0);
+
+score=score/Math.max(terms.length,1);
+
+if(i===0)score*=1.25;
+if(terms.length>8&&terms.length<35)score*=1.1;
+
+return {sentence:s,index:i,score};
+});
+
 }
 
-.feature p {
-    color: var(--muted);
-    line-height: 1.8;
-    font-size: 14px;
+// GENERATE SUMMARY
+function summarize(){
+
+const text=input.value.trim();
+
+if(!text){
+alert("Please enter some text.");
+return;
 }
 
-footer {
-    text-align: center;
-    color: var(--muted);
-    padding: 30px;
-    border-top: 1px solid var(--border);
-    margin-top: 35px;
+const list=sentences(text);
+
+if(!list.length){
+alert("Please enter valid text.");
+return;
 }
 
-#message {
-    color: #a78bfa;
-    margin-top: 12px;
-    font-size: 13px;
+const length=document.getElementById("length").value;
+
+let percentage=length==="short"?.2:length==="long"?.6:.35;
+
+let number=list.length<=2?list.length:
+Math.max(1,Math.ceil(list.length*percentage));
+
+const selected=getScores(list)
+.sort((a,b)=>b.score-a.score)
+.slice(0,number)
+.sort((a,b)=>a.index-b.index)
+.map(x=>x.sentence);
+
+displaySummary(selected);
 }
 
-body:not(.dark) {
-    --bg: #f3f0ff;
-    --card: rgba(255,255,255,.92);
-    --text: #251746;
-    --muted: #716b83;
-    --border: #e3daf8;
-    background: linear-gradient(135deg,#f5f0ff,#e8edff);
+// DISPLAY SUMMARY
+function displaySummary(list){
+
+const style=document.getElementById("style").value;
+
+currentSummary=list.join(" ");
+
+if(style==="points"){
+output.innerHTML="<h3>🎯 Key Points</h3><ul>"+
+list.map(s=>"<li>"+escapeHTML(s)+"</li>").join("")+"</ul>";
+}
+else if(style==="simple"){
+output.innerHTML="<h3>Simple Summary</h3><p>"+
+escapeHTML(currentSummary)+"</p>";
+}
+else{
+output.innerHTML="<h3>Generated Summary</h3><p>"+
+escapeHTML(currentSummary)+"</p>";
 }
 
-body:not(.dark) textarea {
-    background: #faf9ff;
-    color: #251746;
+const original=words(input.value);
+const result=words(currentSummary);
+const reduction=original?Math.max(0,Math.round((1-result/original)*100)):0;
+
+document.getElementById("summaryWords").textContent=result+" summary words";
+document.getElementById("reduction").textContent=reduction+"% reduction";
+document.getElementById("progressBar").style.width=reduction+"%";
+
+document.getElementById("efficiencyInsight").textContent=
+`Reduced from ${original} words to ${result} words, a ${reduction}% reduction.`;
+
+document.getElementById("message").textContent="✓ Summary generated successfully!";
+
+saveHistory();
 }
 
-body:not(.dark) .output {
-    color: #342650;
+// KEY POINT EXTRACTION
+function extractPoints(){
+
+if(!input.value.trim()){
+alert("Enter text first.");
+return;
 }
 
-body:not(.dark) .secondary,
-body:not(.dark) .theme {
-    color: #55418a;
-    background: #eee8ff;
+const list=sentences(input.value);
+
+const points=getScores(list)
+.sort((a,b)=>b.score-a.score)
+.slice(0,Math.min(5,list.length))
+.sort((a,b)=>a.index-b.index)
+.map(x=>x.sentence);
+
+output.innerHTML="<h3>🎯 Top Key Information</h3><ul>"+
+points.map(s=>"<li>"+escapeHTML(s)+"</li>").join("")+"</ul>";
+
+currentSummary=points.join(" ");
+
+document.getElementById("summaryWords").textContent=
+words(currentSummary)+" summary words";
+
+document.getElementById("message").textContent=
+"✓ Key points extracted!";
 }
 
-@media(max-width:750px) {
-    .workspace {
-        grid-template-columns: 1fr;
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        padding-top: 45px;
-    }
+// SAFE HTML
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+})[c]);
 }
+
+// COPY
+async function copySummary(){
+
+if(!currentSummary){alert("Generate a summary first.");return;}
+
+try{
+await navigator.clipboard.writeText(currentSummary);
+document.getElementById("message").textContent="✓ Copied to clipboard!";
+}catch{
+alert("Clipboard unavailable. Please copy the result manually.");
+}
+}
+
+// DOWNLOAD
+function downloadSummary(){
+
+if(!currentSummary){alert("Generate a summary first.");return;}
+
+const blob=new Blob([currentSummary],{type:"text/plain"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+
+a.href=url;
+a.download="SummarAI-Summary.txt";
+a.click();
+
+URL.revokeObjectURL(url);
+}
+
+// HISTORY
+function saveHistory(){
+
+history.unshift({
+summary:currentSummary,
+date:new Date().toLocaleTimeString()
+});
+
+history=history.slice(0,5);
+renderHistory();
+
+}
+
+function renderHistory(){
+
+const box=document.getElementById("history");
+
+if(!history.length){
+box.innerHTML='<p class="subtitle">No summaries generated yet.</p>';
+return;
+}
+
+box.innerHTML=history.map((item,i)=>`
+<div class="history-item">
+<div>
+<p>${escapeHTML(item.summary.slice(0,95))}${item.summary.length>95?"...":""}</p>
+<small>${item.date}</small>
+</div>
+<button class="secondary" onclick="restoreHistory(${i})">View</button>
+</div>
+`).join("");
+
+}
+
+function restoreHistory(i){
+
+currentSummary=history[i].summary;
+output.innerHTML="<h3>Previous Summary</h3><p>"+escapeHTML(currentSummary)+"</p>";
+document.getElementById("summaryWords").textContent=words(currentSummary)+" summary words";
+document.getElementById("message").textContent="Previous summary restored.";
+
+}
+
+function clearHistory(){
+history=[];
+renderHistory();
+}
+
+// CLEAR
+function clearAll(){
+
+input.value="";
+currentSummary="";
+
+output.innerHTML='<div class="placeholder"><div>✧</div><h3>Ready to simplify?</h3><p>Your summary will appear here.</p></div>';
+
+document.getElementById("summaryWords").textContent="0 summary words";
+document.getElementById("reduction").textContent="0% reduction";
+document.getElementById("progressBar").style.width="0%";
+document.getElementById("efficiencyInsight").textContent="Generate a summary to view compression statistics.";
+document.getElementById("message").textContent="";
+
+updateStats();
+
+}
+
+// SAMPLE TEXT
+function loadSample(){
+
+input.value=`Artificial Intelligence is transforming the modern world by enabling computers to perform tasks that traditionally require human intelligence. These tasks include learning, problem-solving, language understanding and pattern recognition.
+
+Artificial Intelligence is widely used in healthcare, education, banking, transportation and business. In healthcare, intelligent systems assist professionals in analyzing medical images and organizing information. In education, AI-powered learning platforms help students understand complex topics and receive personalized learning experiences.
+
+Machine learning is a major branch of Artificial Intelligence. It allows computer systems to identify patterns from data and improve their performance through experience. Deep learning, natural language processing and computer vision are important technologies that support modern AI applications.
+
+However, the development of Artificial Intelligence also creates challenges related to privacy, security, fairness and transparency. Organizations must develop responsible systems that protect information and provide reliable results.
+
+In the future, Artificial Intelligence is expected to create new opportunities, improve productivity and transform the way people communicate, study and work.`;
+
+updateStats();
+
+}
+
+// FILE UPLOAD
+document.getElementById("fileInput").addEventListener("change",e=>{
+
+const file=e.target.files[0];
+
+if(!file)return;
+
+if(file.size>2*1024*1024){
+alert("Please select a TXT file smaller than 2 MB.");
+e.target.value="";
+return;
+}
+
+const reader=new FileReader();
+
+reader.onload=event=>{
+input.value=event.target.result;
+updateStats();
+};
+
+reader.readAsText(file);
+
+});
+
+// THEME
+function toggleTheme(){
+document.body.classList.toggle("light");
+}
+
+</script>
+</body>
+</html>
